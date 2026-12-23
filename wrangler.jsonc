@@ -2,9 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nlobby-remote-mcp",
   "account_id": "2a1ab8b6a9b36f7f0c4292dce044e0c4",
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     { "pattern": "mcp.namiyama.mobi/nlobby", "zone_name": "namiyama.mobi" },
+    { "pattern": "mcp.namiyama.mobi/nlobby/*", "zone_name": "namiyama.mobi" },
+    { "pattern": "mcp.namiyama.mobi/.well-known/oauth-authorization-server/nlobby", "zone_name": "namiyama.mobi" },
     { "pattern": "mcp.namiyama.mobi/.well-known/oauth-protected-resource/nlobby", "zone_name": "namiyama.mobi" }
   ],
   "main": "src/worker/index.ts",
@@ -20,7 +23,7 @@
     { "binding": "NLOBBY_DOWNLOADS", "id": "9f870e6dbe3042d0a9e3cecc34a681c5" }
   ],
   "vars": {
-    "DOWNLOAD_BASE_URL": "https://nlobby-remote-mcp.namiyama814.workers.dev"
+    "DOWNLOAD_BASE_URL": "https://mcp.namiyama.mobi/nlobby"
   },
   "triggers": { "crons": ["*/15 * * * *"] }
 }

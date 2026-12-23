@@ -359,7 +359,7 @@ pnpm run format  # Format
 ## Cloudflare Workers Remote MCP
 
 The repository also contains a protected, stateless Streamable HTTP MCP endpoint at
-`/mcp`. It is intended for one personal N Lobby account: all authorized MCP clients
+`/nlobby`. It is intended for one personal N Lobby account: all authorized MCP clients
 use the N Lobby session stored in Cloudflare Secrets. Existing CLI and stdio MCP
 commands continue to use their local authentication flow.
 
@@ -380,7 +380,7 @@ commands continue to use their local authentication flow.
    ```
 
 3. Create GitHub OAuth Apps for local development and production. Configure the
-   production callback as `https://<worker>.<account>.workers.dev/callback`.
+   production callback as `https://mcp.namiyama.mobi/nlobby/callback`.
    The GitHub account allowed to use this MCP server is set below.
 
 4. Store all credentials as Cloudflare Secrets. Never put their values in
@@ -411,9 +411,9 @@ commands continue to use their local authentication flow.
    pnpm worker:deploy
    ```
 
-   The health endpoint is `GET /health`; it only reports Worker availability. The
-   MCP endpoint is `https://mcp.namiyama.mobi/nlobby`. The original Workers
-   URL still serves `/mcp` and handles OAuth and the GitHub callback. Use an OAuth-aware
+   The health endpoint is `GET /nlobby/health`; it only reports Worker availability. The
+   MCP endpoint is `https://mcp.namiyama.mobi/nlobby`. The issuer uses the same URL.
+   OAuth endpoints are `/nlobby/authorize`, `/nlobby/token` and `/nlobby/register`. Use an OAuth-aware
    MCP client such as MCP Inspector to complete GitHub authorization and test tool
    discovery before connecting ChatGPT.
 
