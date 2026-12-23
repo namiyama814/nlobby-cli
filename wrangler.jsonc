@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nlobby-remote-mcp",
   "account_id": "2a1ab8b6a9b36f7f0c4292dce044e0c4",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mcp.namiyama.mobi/nlobby", "zone_name": "namiyama.mobi" },
+    { "pattern": "mcp.namiyama.mobi/.well-known/oauth-protected-resource/nlobby", "zone_name": "namiyama.mobi" }
+  ],
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-09-11",
   "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat_v2"],

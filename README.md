@@ -412,13 +412,14 @@ commands continue to use their local authentication flow.
    ```
 
    The health endpoint is `GET /health`; it only reports Worker availability. The
-   MCP endpoint is `https://<worker>.<account>.workers.dev/mcp`. Use an OAuth-aware
+   MCP endpoint is `https://mcp.namiyama.mobi/nlobby`. The original Workers
+   URL still serves `/mcp` and handles OAuth and the GitHub callback. Use an OAuth-aware
    MCP client such as MCP Inspector to complete GitHub authorization and test tool
    discovery before connecting ChatGPT.
 
 ### ChatGPT and session renewal
 
-In ChatGPT Developer mode, create a custom MCP app using the deployed `/mcp` URL
+In ChatGPT Developer mode, create a custom MCP app using `https://mcp.namiyama.mobi/nlobby`
 and select OAuth authentication. Complete the GitHub sign-in using the account in
 `ALLOWED_GITHUB_LOGIN`. ChatGPT availability and Developer mode permissions depend
 on the account/workspace plan.

@@ -9,7 +9,7 @@ type OAuthEnv = Env & { OAUTH_PROVIDER: OAuthHelpers };
 const apiHandler = {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     return createMcpHandler(() => createNLobbyRemoteMcp(env), {
-      route: "/mcp",
+      route: new URL(request.url).pathname === "/nlobby" ? "/nlobby" : "/mcp",
       corsOptions: false,
     })(request, env, ctx);
   },
@@ -94,7 +94,11 @@ function readCookie(request: Request, name: string): string | undefined {
 }
 
 const oauthProvider = new OAuthProvider<OAuthEnv>({
-  apiRoute: "/mcp",
+  apiRoute: ["/mcp", "/nlobby"],
+  // Keep OAuth and the registered GitHub callback on the original issuer.
+  resourceMetadata: {
+    authorization_servers: ["https://nlobby-remote-mcp.namiyama814.workers.dev"],
+  },
   apiHandler,
   authorizeEndpoint: "/authorize",
   tokenEndpoint: "/token",
