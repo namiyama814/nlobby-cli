@@ -1,4 +1,4 @@
-import OAuthProvider, { type OAuthHelpers } from "@cloudflare/workers-oauth-provider";
+import OAuthProvider, { AuthorizationError, type AuthRequest, type OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 import { createMcpHandler } from "agents/mcp/server";
 import { createNLobbyRemoteMcp } from "./mcp.js";
 import { cleanupExpiredScreenshots, serveDownload } from "./screenshots.js";
@@ -27,8 +27,18 @@ const authHandler: ExportedHandler<OAuthEnv> = {
 };
 
 async function beginGithubAuthorization(request: Request, env: OAuthEnv): Promise<Response> {
-  const authRequest = await env.OAUTH_PROVIDER.parseAuthRequest(request);
-  if (!authRequest.clientId) return new Response("Invalid OAuth client", { status: 400 });
+  let authRequest: AuthRequest;
+  try {
+    authRequest = await env.OAUTH_PROVIDER.parseAuthRequest(request);
+  } catch (error) {
+    if (!(error instanceof AuthorizationError)) throw error;
+    // The client or redirect URI may be untrusted. Render the error locally.
+    return Response.json(
+      { error: error.code, error_description: error.description },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const state = crypto.randomUUID();
   await env.OAUTH_KV.put(`github-state:${state}`, JSON.stringify(authRequest), { expirationTtl: 600 });
   const callback = new URL("/callback", request.url).href;
